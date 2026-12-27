@@ -34,7 +34,7 @@ mean ± SEM with per-day and endpoint significance against the Control group,
 and users can choose to display significance as stars, exact p-values, or
 both. ColitisLab runs in a web browser without installation, and a
 downloadable single-file demo/check version is included in the repository.
-Web version: https://peacock8954.github.io/Colitislab/ (full application, data saved in the user's own browser). Source code: https://github.com/peacock8954/Colitislab
+Web version: https://prm33.github.io/Colitislab/ (full application, data saved in the user's own browser). Source code: https://github.com/PRM33/Colitislab
 
 # Statement of need
 
@@ -142,8 +142,8 @@ protocol. In the web and downloadable editions, user experiments are stored only
 
 # Availability
 
-- Web version: https://peacock8954.github.io/Colitislab/ (full application; account/cloud sync or downloadable offline version, no account required)
-- Source code: https://github.com/peacock8954/Colitislab
+- Web version: https://prm33.github.io/Colitislab/ (full application; account/cloud sync or downloadable offline version, no account required)
+- Source code: https://github.com/PRM33/Colitislab
 - Archived release / DOI: https://doi.org/10.5281/zenodo.25681151 (v1.4.1)
 - Downloadable version: the full application as one self-contained HTML
   file (`web/ColitisLab.html`, also attached to GitHub Releases), plus a
