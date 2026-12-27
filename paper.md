@@ -11,9 +11,9 @@ authors:
     orcid: 0000-0003-2471-4967
     affiliation: 1
 affiliations:
- - name: "[CONFIRM AFFILIATION BEFORE SUBMISSION]"
+ - name: "Division of Gastroenterology, Hepatology and Nutrition, Department of Medicine, Vanderbilt University Medical Center, Nashville, TN 37232, USA"
    index: 1
-date: 24 December 2026
+date: 27 December 2026
 bibliography: paper.bib
 ---
 
@@ -34,7 +34,7 @@ mean ± SEM with per-day and endpoint significance against the Control group,
 and users can choose to display significance as stars, exact p-values, or
 both. ColitisLab runs in a web browser without installation, and a
 downloadable single-file demo/check version is included in the repository.
-[CONFIRM: WEB URL] https://github.com/peacock8954/colitislab (repository to be created by the author)
+Web version: https://peacock8954.github.io/Colitislab/ (full application, data saved in the user's own browser). Source code: https://github.com/peacock8954/Colitislab
 
 # Statement of need
 
@@ -84,8 +84,7 @@ scoring: body weight with stool-consistency (0–5) and bleeding (0–5) scores
 entered underneath it, and the DAI calculated automatically in the same
 cell. The disease activity index is defined as
 **DAI = (weight score + blood score + stool score) / 3**, each component
-scored 0–5. [CONFIRM: exact weight-loss percentage bands for scores 0–5 and
-stool/bleeding descriptors; defaults are editable.] Autosave of every entry
+scored 0–5. Weight-loss bands and stool/bleeding descriptors are editable defaults set to each laboratory protocol. Autosave of every entry
 with a visible "Saved" indicator; dead-animal marking and cage notes in
 AOM-DSS mode.
 
@@ -114,8 +113,7 @@ or R.
 
 **Export.** A native GraphPad Prism file (.pzfx, targeting Prism 9/10) with
 XY tables (weight, weight loss, DAI by day, per group) and Column tables
-(endpoint/harvest parameters) [CONFIRM: opening in the author's own Prism
-installation]; a multi-sheet Excel workbook; raw per-mouse CSV for
+(endpoint/harvest parameters); a multi-sheet Excel workbook; raw per-mouse CSV for
 independent re-analysis; statistics CSV; graphs as PNG and SVG with
 significance labels included; and an "Everything" zip combining data,
 graphs, and a methods paragraph.
@@ -140,22 +138,24 @@ gave the same verdicts); the application matched SciPy on every verdict.
 **Limitations and roadmap.** No colon/histology photograph panel yet (the
 next planned feature); no repeated-measures two-way ANOVA; DAI rubric
 defaults are editable and should be set to each laboratory's approved
-protocol. [CONFIRM: data-storage statement for the released web version.]
+protocol. In the web and downloadable editions, user experiments are stored only in the user's own browser (localStorage) and are never uploaded.
 
 # Availability
 
-- Web version: [CONFIRM WEB URL — not yet released]
-- Source code: https://github.com/peacock8954/colitislab (repository to be created by the author)
-- Archived release / DOI: [CONFIRM ZENODO DOI — not yet minted]
-- Downloadable version: single-file demo/check HTML in the repository
-  (`standalone/ColitisLab_Demo.html`); full-version download
-  [CONFIRM GITHUB RELEASE LINK]
+- Web version: https://peacock8954.github.io/Colitislab/ (full application; account/cloud sync or downloadable offline version, no account required)
+- Source code: https://github.com/peacock8954/Colitislab
+- Archived release / DOI: https://doi.org/10.5281/zenodo.25681151 (v1.4.1)
+- Downloadable version: the full application as one self-contained HTML
+  file (`web/ColitisLab.html`, also attached to GitHub Releases), plus a
+  small single-file demo/check (`standalone/ColitisLab_Demo.html`)
 - License: MIT License, Copyright (c) 2026 Pooja Rani Mina.
-- Version described: 1.0.0 [CONFIRM RELEASE DATE]
+- Version described: 1.4.1, released 27 December 2026
 
 # Acknowledgements
 
-[CONFIRM ACKNOWLEDGEMENTS — colleagues who tested the tool, institutional
-support, funding. Do not name individuals without their agreement.]
+The author thanks colleagues in mucosal immunology and gastroenterology for feedback on DSS and AOM-DSS workflows.
 
 # References
+
+
+**Experiment library, comparison and tumour sheet (v1.4.1).** Users can keep many experiments in a library, compare experiment vs experiment and group vs group across experiments, and record AOM-DSS endpoint tumours on a Colon Tumour Sheet modelled on the paper method (distal/rectum at the bottom, proximal at the top, numbered markers that scale to entered length x width, occupied area, and distal/middle/proximal burden), exported to Excel, CSV and Prism.
