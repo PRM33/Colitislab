@@ -20,144 +20,104 @@ bibliography: paper.bib
 # Summary
 
 ColitisLab is a free, browser-based application for planning, recording,
-analysing, and exporting mouse colitis experiments. It supports the two most
-widely used chemically induced models of intestinal inflammation and
-colitis-associated cancer: dextran sulfate sodium (DSS) colitis in a single
-cycle [@wirtz2017], and azoxymethane–DSS (AOM-DSS) with multiple DSS cycles
-separated by water-recovery periods [@okayasu1990; @tanaka2003]. The
-interface is deliberately simple — four tabs (Setup, Daily Sheet,
-Graphs & Stats, Export) modelled on the spreadsheet workflows researchers
-already use — so that daily animal monitoring can be entered once, in one
-place, and converted directly into publication-style graphs, statistics, and
-files that open in GraphPad Prism. All entries autosave, group graphs show
-mean ± SEM with per-day and endpoint significance against the Control group,
-and users can choose to display significance as stars, exact p-values, or
-both. ColitisLab runs in a web browser without installation, and a
-downloadable single-file demo/check version is included in the repository.
-Web version: https://prm33.github.io/Colitislab/ (full application, data saved in the user's own browser). Source code: https://github.com/PRM33/Colitislab
+analysing and exporting mouse colitis experiments. It supports dextran
+sulfate sodium (DSS) colitis in a single cycle [@wirtz2017] and
+azoxymethane–DSS (AOM-DSS) colitis-associated cancer, with multiple DSS
+cycles separated by water recovery [@okayasu1990; @tanaka2003]. Its simple tabs follow spreadsheet workflows researchers already use. Daily monitoring is entered once and converted into publication-style graphs, statistics and GraphPad Prism files. Entries autosave; group graphs show
+mean ± SEM with per-day and endpoint significance against Control, shown as
+stars, exact p-values, or both. No installation is needed: users may create
+an account so experiments sync across devices, or download a single offline
+file and work with no account and no internet.
 
 # Statement of need
 
-DSS and AOM-DSS experiments generate a characteristic, repetitive data
-structure: the same mice are weighed and scored daily for weight loss, stool
-consistency, and rectal bleeding; these three components are combined into a
-disease activity index (DAI) [@cooper1993]; and at harvest, colon length,
-colon and spleen weight, histology, and (for AOM-DSS) tumour number and size
-are recorded. In practice, most laboratories manage this in ad hoc
-spreadsheets and then re-enter or reshape the data by hand for graphing and
-statistics in a separate package. This manual transfer is slow and
-error-prone: mouse identities, baselines, group assignments, and scoring
-rubrics are easily transposed, significance labels are added manually to
-figures, and the link between a published star and the raw per-mouse values
-behind it is often lost.
-
-Existing general-purpose tools do not address this workflow. Spreadsheet
-templates calculate but do not enforce a consistent experiment structure,
-humane-endpoint alerts, or reproducible statistics. Commercial graphing
-software analyses and plots well but assumes the data have already been
-collected and reshaped elsewhere. ColitisLab fills the gap between the
-animal facility and the figure: it structures the experiment at setup,
-captures daily scores in an Excel-like grid with the DAI calculated
-automatically in the same cell, applies transparent statistics with
-significance displayed directly on the graphs in the convention used in
-published colitis figures, and exports analysis-ready files — including a
-native GraphPad Prism (.pzfx) file — so that no parameter is lost between
-recording and analysis. It is aimed at mucosal immunology, gastroenterology,
-and cancer-biology laboratories, particularly trainees and small groups who
-need a correct, publication-ready analysis without programming. Reporting
-follows the spirit of the ARRIVE guidelines [@arrive2020]: raw per-mouse
-data, exact p-values, n, and test names are exported with every result.
+In DSS and AOM-DSS experiments the same mice are weighed and scored daily
+for weight loss, stool consistency and rectal bleeding, combined into a
+disease activity index (DAI) [@cooper1993]; at harvest, colon length,
+colon and spleen weight, histology and, for AOM-DSS, tumour number and size
+are recorded. Most laboratories manage this in ad hoc spreadsheets, then
+re-enter or reshape data by hand for graphing and statistics. That transfer is slow and error-prone, and the link between a published star and raw per-mouse values is often lost. Spreadsheets do not enforce structure, humane-endpoint alerts or reproducible statistics; graphing software assumes data were reshaped elsewhere. ColitisLab fills the gap
+between animal facility and figure, for mucosal immunology,
+gastroenterology and cancer-biology laboratories, particularly trainees and
+small groups needing publication-ready analysis without programming.
+Reporting follows the spirit of the ARRIVE guidelines [@arrive2020]: raw
+per-mouse data, exact p-values, n and test names are exported with results.
 
 # Features
 
-**Experiment setup.** Two modes only: DSS colitis only (single cycle) and
-AOM-DSS colon cancer (multiple DSS cycles with water recovery, AOM dose
-calculator, DSS/water day banner, tumour endpoint). Single-sex experiments
-with sex-labelled, free-text cage labels; genotype as a free-text field;
-editable DSS concentration (%) and duration (days); baseline weighing; mouse
-date of birth with age in weeks; randomisation and blinding codes;
-humane-endpoint safeguards (alert at 20% body-weight loss, STOP flag at 25%).
+**Setup.** Two modes: DSS only (single cycle) and AOM-DSS (multiple cycles,
+water recovery, AOM dose calculator, DSS/water day banner, tumour endpoint;
+protocol days are set by the user, never preset). Single-sex experiments,
+free-text cage and genotype labels, editable DSS concentration and duration,
+baseline weighing, mouse date of birth with age in weeks, randomisation and
+blinding codes, and humane-endpoint safeguards (alert at 20% weight loss,
+STOP at 25%).
 
-**Daily scoring.** Excel-like Daily Sheet: one row per mouse and one column
-per day, with the mouse-ID column frozen while scrolling. One-cell daily
-scoring: body weight with stool-consistency (0–5) and bleeding (0–5) scores
-entered underneath it, and the DAI calculated automatically in the same
-cell. The disease activity index is defined as
-**DAI = (weight score + blood score + stool score) / 3**, each component
-scored 0–5. Weight-loss bands and stool/bleeding descriptors are editable defaults set to each laboratory protocol. Autosave of every entry
-with a visible "Saved" indicator; dead-animal marking and cage notes in
-AOM-DSS mode.
+**Daily scoring.** An Excel-like Daily Sheet: one row per mouse, one column
+per day, mouse-ID column frozen. Each cell holds body weight with
+stool-consistency (0–5) and bleeding (0–5) scores, and DAI is calculated in
+the same cell as **DAI = (weight score + blood score + stool score) / 3**,
+each component 0–5. Weight-loss bands and stool/bleeding descriptors are
+editable defaults for each laboratory protocol. Entries autosave with a
+visible "Saved" indicator; dead-animal marking and cage notes are included.
 
-**Graphs and statistics.** One mean ± SEM line per group by default for body
-weight, weight loss (%), and DAI across days (e.g. Day 0–7), with an option
-to show individual mice. Significance is drawn directly on the line graphs:
-a star/p-value label for each day, and a large endpoint label beside each
-line's final point, in the style of published colitis figures. Endpoint
-labels compare every group **against Control only**: stars when the
-difference from Control is significant, and **ns** when it is not
-significant. A final picture — "every group vs Control" — shows endpoint
-weight loss and DAI as mean ± SEM bars with one dot per mouse, a
-significance bracket from Control to each other group carrying stars and the
-exact p-value, mean ± SEM and n under every group, and a values table. A
-user toggle — **Show significance as: Stars / p-value / Both** — switches
-endpoint labels, brackets, and downloaded graph files. Star levels:
-* p < 0.05, ** p < 0.01, *** p < 0.001, **** p < 0.0001, ns = not
-significant. Harvest bar graphs (colon length, colon weight, spleen weight,
-histology, tumour count/size, survival) use the same convention.
-Statistical methods: Welch's t-test for two groups; one-way ANOVA with
-Tukey HSD post-hoc comparisons for three or more groups. Per-day tests on
-the time course are exploratory and uncorrected for multiple comparisons;
-the tool does not currently implement repeated-measures two-way ANOVA.
-Users are advised to confirm final publication analysis in GraphPad Prism
-or R.
+**Graphs and statistics.** One mean ± SEM line per group for weight, weight
+loss (%) and DAI by day, with optional individual mice. Significance is
+drawn on the graphs each day and large at the endpoint, comparing every
+group **against Control only**: stars if significant, **ns** if not — never
+hashes. An endpoint picture shows weight loss and DAI as mean ± SEM bars
+with one dot per mouse, brackets to Control with stars and exact p-values,
+and a values table. A **Stars / p-value / Both** toggle switches labels,
+brackets and downloaded graphs (* p < 0.05, ** p < 0.01, *** p < 0.001,
+**** p < 0.0001). Harvest graphs (colon length/weight, spleen, histology,
+tumour count/size, survival) use the same convention. Tests: Welch's t-test
+for two groups; one-way ANOVA with Tukey HSD for three or more. Per-day
+tests are exploratory and uncorrected; repeated-measures two-way ANOVA is
+not yet implemented, so final analysis should be confirmed in Prism or R.
 
-**Export.** A native GraphPad Prism file (.pzfx, targeting Prism 9/10) with
-XY tables (weight, weight loss, DAI by day, per group) and Column tables
-(endpoint/harvest parameters); a multi-sheet Excel workbook; raw per-mouse CSV for
-independent re-analysis; statistics CSV; graphs as PNG and SVG with
-significance labels included; and an "Everything" zip combining data,
-graphs, and a methods paragraph.
+**Library, comparison and tumour sheet.** An experiment library keeps many
+experiments over time, with dates, notes, status, endpoint summaries,
+search, clone and archive. Users can compare experiment against experiment
+and one group in one experiment against a group in another, online or
+offline, with the same stars/ns display. For AOM-DSS, a Colon Tumour Sheet
+replicates the paper method: distal colon/rectum at the bottom of the sheet,
+proximal at the top; tumours are marked and numbered 1, 2, 3… and, once
+length × width (mm) is entered, each marker scales to tumour size with
+occupied area calculated. Distal, middle and proximal count, total area,
+share of burden and largest tumour are summarised per mouse and per group.
 
-**Demo data and validation.** Built-in demos use sample mice only (no real
-animal data). Two purpose-built validation demos test that significance
-identification is correct in both directions, with raw per-mouse tables and
-CSV downloads for independent re-analysis. **DEMO CHECK — ns vs significant**
-(Control / DSS / DSS + Treatment, n = 6, Day 0–7): at Day 7 vs Control, DSS
-weight loss 11.33 ± 0.62% **** (p = 8.24e-12) and DAI 3.67 ± 0.17 ****
-(p = 2.82e-11); DSS + Treatment weight loss −1.24 ± 0.39% **ns
-(p = 0.4386)** and DAI 0.44 ± 0.14 **ns (p = 0.2193)**; Control weight loss
-−2.04 ± 0.28%, DAI 0.11 ± 0.07. **DEMO CHECK 2 — reshuffled** (Control /
-DSS / Treatment A / Treatment B, n = 6): Day 7 weight loss vs Control — DSS
-11.78 ± 0.68% ****, Treatment A 2.54 ± 0.66% *** (p = 0.0004), Treatment B
-0.98 ± 0.71% * (p = 0.0197); DAI — DSS 3.61 ± 0.23 ****, Treatment A
-1.06 ± 0.16 ** (p = 0.0037), Treatment B 0.44 ± 0.16 **ns (p = 0.510)**.
-All endpoint p-values and star/ns verdicts were cross-checked independently
-in SciPy [@scipy2020] (one-way ANOVA + Tukey HSD; Dunnett's test vs Control
-gave the same verdicts); the application matched SciPy on every verdict.
+**Export.** Native GraphPad Prism (.pzfx, Prism 9/10) with XY and Column
+tables; multi-sheet Excel workbook; raw per-mouse and statistics CSV;
+tumour measurements in Excel, CSV and Prism; PNG/SVG graphs with
+significance labels; and an "Everything" zip with data, graphs and a methods
+paragraph. No parameter is lost between recording and analysis.
 
-**Limitations and roadmap.** Colon/histology photograph panel and
-repeated-measures two-way ANOVA are planned improvements. DAI rubric
-defaults are editable and should be set to each laboratory's approved
-protocol. Users may create an account so experiments sync across devices,
-or use the downloadable offline version with no account, in which
-experiments save only in the browser where the file is opened.
+**Validation.** Built-in demos use sample mice only. DEMO CHECK
+(Control/DSS/DSS + Treatment, n = 6, Day 0–7): Day 7 vs Control, DSS weight
+loss 11.33 ± 0.62% **** (p = 8.24e-12), DAI 3.67 ± 0.17 ****
+(p = 2.82e-11); treatment weight loss −1.24 ± 0.39% **ns (p = 0.4386)**,
+DAI 0.44 ± 0.14 **ns (p = 0.2193)**. DEMO CHECK 2, reshuffled with two
+treatments, gave partial and borderline verdicts (***, *, ** and ns).
+All p-values and star/ns verdicts matched independent SciPy calculations
+[@scipy2020] (ANOVA + Tukey; Dunnett vs Control agreed), with raw tables and
+CSV provided for re-analysis.
+
+**Limitations.** A colon/histology photograph panel and repeated-measures
+two-way ANOVA are planned. Offline experiments save in the browser where
+the file is opened; backup export/import moves them between devices.
 
 # Availability
 
-- Web version: https://prm33.github.io/Colitislab/ (full application; account/cloud sync or downloadable offline version, no account required)
-- Source code: https://github.com/PRM33/Colitislab
-- Archived release / DOI: https://doi.org/10.5281/zenodo.25681151 (v1.4.1)
-- Downloadable version: the full application as one self-contained HTML
-  file (`web/ColitisLab.html`, also attached to GitHub Releases), plus a
-  small single-file demo/check (`standalone/ColitisLab_Demo.html`)
-- License: MIT License, Copyright (c) 2026 Pooja Rani Mina.
-- Version described: 1.4.1, released 27 December 2026
+- Web: https://prm33.github.io/Colitislab/ (account/cloud sync or offline
+  download, no account required)
+- Source: https://github.com/PRM33/Colitislab
+- Archived release: https://doi.org/10.5281/zenodo.25681151 (v1.4.1,
+  27 December 2026)
+- Download: single self-contained `web/ColitisLab.html`
+- License: MIT, Copyright (c) 2026 Pooja Rani Mina
 
 # Acknowledgements
 
-The author thanks colleagues in mucosal immunology and gastroenterology for feedback on DSS and AOM-DSS workflows.
+Thanks to colleagues for feedback on DSS and AOM-DSS workflows.
 
 # References
-
-
-**Experiment library, comparison and tumour sheet (v1.4.1).** Users can keep many experiments in a library, compare experiment vs experiment and group vs group across experiments, and record AOM-DSS endpoint tumours on a Colon Tumour Sheet modelled on the paper method (distal/rectum at the bottom, proximal at the top, numbered markers that scale to entered length x width, occupied area, and distal/middle/proximal burden), exported to Excel, CSV and Prism.
