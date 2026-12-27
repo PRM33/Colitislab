@@ -119,7 +119,7 @@ Please cite the archived release (see `CITATION.cff`):
 
 > Mina, P. R. (2026). *ColitisLab: a browser-based planner and disease
 > activity scoring tool for DSS and AOM-DSS mouse colitis experiments*
-> (Version 1.0.0) [Software]. Zenodo. [ADD DOI AFTER FIRST RELEASE]
+> (Version 1.0.0) [Software]. Zenodo. (https://doi.org/10.5281/zenodo.25681151)
 
 ## License
 
