@@ -135,10 +135,12 @@ All endpoint p-values and star/ns verdicts were cross-checked independently
 in SciPy [@scipy2020] (one-way ANOVA + Tukey HSD; Dunnett's test vs Control
 gave the same verdicts); the application matched SciPy on every verdict.
 
-**Limitations and roadmap.** No colon/histology photograph panel yet (the
-next planned feature); no repeated-measures two-way ANOVA; DAI rubric
+**Limitations and roadmap.** Colon/histology photograph panel and
+repeated-measures two-way ANOVA are planned improvements. DAI rubric
 defaults are editable and should be set to each laboratory's approved
-protocol. In the web and downloadable editions, user experiments are stored only in the user's own browser (localStorage) and are never uploaded.
+protocol. Users may create an account so experiments sync across devices,
+or use the downloadable offline version with no account, in which
+experiments save only in the browser where the file is opened.
 
 # Availability
 
